@@ -16,7 +16,7 @@ void main(){
  vec2 q=vec2(across*5.,along*4.-time*.07);
  float smoke=fbm(q+2.2*vec2(fbm(q+time*.04),fbm(q+5.2-time*.03)));
  float light=on*beam*mix(.9,.12,pow(t,.7))*(.2+1.7*smoke*smoke);
- float e=length(vec2(across/(.11*s),along/.026));
+ float e=length(vec2(across/(.11*s),along/(.0258*s)));
  light+=on*(smoothstep(1.03,.95,e)*(1.-.15*fbm(p*60.))+.22*exp(-2.5*max(e-1.,0.)));
  vec2 pool=vec2(lamp.x+(.845-lamp.y)*tan(ang),.845);
  float f=length((p-pool)/vec2(.45*s*(1.+abs(ang)*.5),.075));
@@ -28,7 +28,7 @@ void main(){
 
 export function spotlight(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl', { antialias: false, depth: false })
-  if (!gl) return { resize: () => {}, draw: () => {} }
+  if (!gl) return { resize: () => { }, draw: () => { } }
   const prog = gl.createProgram()!
   for (const [type, src] of [[gl.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}'], [gl.FRAGMENT_SHADER, frag]] as const) {
     const sh = gl.createShader(type)!
