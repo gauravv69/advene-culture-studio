@@ -54,8 +54,9 @@ export default function App() {
 
   useEffect(() => {
     // the boot screen is plain HTML, so it shows before any script has loaded
+    // 5600ms = 4 full 1.4s cycles so "A" stays for >5s and ends back on "A"
     const boot = document.getElementById('boot')
-    const t = setTimeout(() => { boot?.classList.add('done'); setTimeout(() => boot?.remove(), 700) }, Math.max(0, 900 - performance.now()))
+    const t = setTimeout(() => { boot?.classList.add('done'); setTimeout(() => boot?.remove(), 700) }, Math.max(0, 5600 - performance.now()))
     return () => clearTimeout(t)
   }, [])
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light' }, [dark])
