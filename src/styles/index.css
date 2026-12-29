@@ -1423,3 +1423,95 @@ legend {
         color: #8a5cf6;
     }
 }
+
+/* Fit images and videos cleanly inside uniform Stories in motion cards */
+.motion-card {
+    object-fit: contain !important;
+    background: color-mix(in srgb, var(--fg) 5%, var(--bg));
+}
+
+/* Clients infinite horizontal marquee */
+.clients-marquee {
+    padding: 96px 0 88px;
+    overflow: hidden;
+}
+.cm-head {
+    padding: 0 clamp(20px, 6vw, 100px);
+    margin-bottom: 36px;
+}
+.cm-head small {
+    display: block;
+    margin-top: 8px;
+}
+.cm-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.cm-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: cm-scroll 28s linear infinite;
+}
+.cm-viewport:hover .cm-track {
+    animation-play-state: paused;
+}
+@keyframes cm-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 10px)); }
+}
+.cm-card {
+    flex: none;
+    width: clamp(260px, 28vw, 340px);
+    border-radius: 16px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--fg) 5%, var(--bg));
+    border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+    transition: transform .25s ease, border-color .25s ease;
+}
+.cm-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--fg) 30%, transparent);
+}
+.cm-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--fg) 8%, var(--bg));
+}
+.cm-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.cm-meta {
+    padding: 16px 18px 18px;
+}
+.cm-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+.cm-top b {
+    font-size: 15px;
+    font-weight: 600;
+}
+.cm-top span {
+    font: 11px 'Space Mono', monospace;
+    color: var(--mute);
+    white-space: nowrap;
+}
+.cm-meta p {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--mute);
+}
+@media(prefers-reduced-motion:reduce) {
+    .cm-track { animation: none; }
+    .cm-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding: 0 20px; }
+}

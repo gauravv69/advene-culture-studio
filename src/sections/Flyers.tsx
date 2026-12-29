@@ -15,9 +15,9 @@ export default function Flyers() {
     }
   })
   return (
-    <section ref={ref} style={{ height: `${100 + art.length * 40}vh` }} aria-label="Flyers and designs">
+    <section ref={ref} style={{ height: `${100 + art.length * 40}vh` }} aria-label="Results and reviews">
       <div className="stick flyers">
-        <h2>Flyers & designs</h2>
+        <h2>Results & reviews</h2>
         <div><FlexCarousel items={art.map((a) => ({ ...a, alt: a.title }))} preset="liquid" intro="rise" cardHeight={innerWidth < 700 ? 0.34 : 0.55} gap={12} squeeze={0.2} captureWheel={false} /></div>
       </div>
     </section>

@@ -8,7 +8,14 @@ export const brand = {
   whatsapp: 'https://wa.me/919923200206', // +91 assumed
 }
 // Add flyer / design images to public/flyers and list them here, e.g. { src: '/flyers/one.jpg', title: 'Diwali flyer' }
-export const flyers: { src: string; title: string }[] = []
+export const flyers: { src: string; title: string }[] = [
+  { src: '/flyers/ak77.jpg', title: 'AK77' },
+  { src: '/flyers/masalee.jpg', title: 'Masalee' },
+  { src: '/flyers/mexico.jpg', title: 'Mexico' },
+  { src: '/flyers/moonlight.jpg', title: 'Moonlight' },
+  { src: '/flyers/one_earth.mp4', title: 'One Earth' },
+  { src: '/flyers/saffron.jpg', title: 'Saffron' },
+]
 
 // Replace with real clients, then set sampleClients to false. Images can live in public/clients.
 export const sampleClients = true
@@ -26,11 +33,11 @@ export const services = [
 ]
 export const works = [
   { id: 'hospitality', category: 'Hotels & Cafes', title: 'Hospitality', image: '/img/Hos04.webp', text: 'Visual storytelling focused on mood, atmosphere and interior aesthetics for curated hospitality spaces.' },
-  { id: 'drink', category: 'Drink & Bar', title: 'Beverages', image: '/img/Dr04.webp', text: 'Drink photography capturing the texture, colour and presentation of handcrafted cocktails and pours.' },
-  { id: 'food', category: 'Food', title: 'Culinary', image: '/img/Food02.webp', text: 'Culinary plating and detail shots crafted to make menus, feeds and campaigns stand out.' },
-  { id: 'product', category: 'Brand & Packaging', title: 'Products', image: '/img/Pro01.webp', text: 'Product visuals built for brand presentation, highlighting packaging, lighting and clarity.' },
-  { id: 'people', category: 'People', title: 'Portraits', image: '/img/Peop01.webp', text: 'Editorial portraits portraying real moods, personalities and brand personas.' },
-  { id: 'venue', category: 'Venue', title: 'Interiors', image: '/img/Ven01.webp', text: 'Space and venue photography with attention to composition, colour and atmosphere.' },
+  { id: 'product-shoot', category: 'Brand & Packaging', title: 'Product shoot', image: '/img/Dr04.webp', text: 'High-impact product photography built to highlight packaging, lighting, texture and clarity.' },
+  { id: 'client-collage', category: 'Campaigns', title: 'Client collage', image: '/img/Food02.webp', text: 'Curated visual grids and brand moments showcasing real results across our client roster.' },
+  { id: 'engagement-driven', category: 'Social Content', title: 'Engagement driven', image: '/img/Pro01.webp', text: 'Scroll-stopping content crafted specifically to spark shares, saves and real audience conversation.' },
+  { id: 'lifestyle', category: 'Editorial', title: 'Lifestyle', image: '/img/Peop01.webp', text: 'Authentic lifestyle visuals capturing real moods, personalities and everyday brand stories.' },
+  { id: 'mock-ups', category: 'Design & Identity', title: 'Mock-ups', image: '/img/Ven01.webp', text: 'Polished brand and packaging mock-ups presenting creative concepts in real-world context.' },
 ]
 
 // Put a portrait in public/crew and set photo, e.g. '/crew/gaurav.webp'. Without one, initials are shown.

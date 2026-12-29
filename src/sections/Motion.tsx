@@ -43,7 +43,10 @@ export function Motion() {
       <div className="stick">
         <h2 className="motion-word">Stories in</h2>
         <h2 className="motion-word">motion</h2>
-        {shown.map((a) => <img loading="lazy" decoding="async" key={a.src} className="motion-card" src={a.src} alt={a.title} />)}
+        {shown.map((a) => /\.(mp4|webm)$/i.test(a.src)
+          ? <video key={a.src} className="motion-card" src={a.src} autoPlay loop muted playsInline preload="metadata" aria-label={a.title} />
+          : <img loading="lazy" decoding="async" key={a.src} className="motion-card" src={a.src} alt={a.title} />
+        )}
       </div>
     </section>
   )
