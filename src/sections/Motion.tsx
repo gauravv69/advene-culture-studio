@@ -20,7 +20,8 @@ export function Motion() {
     right.style.transform = `translateX(${inT * W}px)`
     left.style.opacity = right.style.opacity = String(gone)
     const cols = W < 700 ? 2 : 3, rows = Math.ceil(shown.length / cols)
-    const cw = Math.min(W * (W < 700 ? 0.44 : 0.27), 380, H * 0.5), ch = cw * 0.68
+    const maxCh = (H * 0.78 - (rows - 1) * 14) / rows
+    const cw = Math.min(W * (W < 700 ? 0.42 : 0.25), 320, maxCh / 1.25), ch = cw * 1.25
     const t = (p - 0.12) / 0.5, b = ease((p - 0.62) / 0.24)
     el.querySelectorAll<HTMLElement>('.motion-card').forEach((card, i) => {
       const s = -2.6 + Math.min(1, Math.max(0, t)) * 2.6 + i * 0.26

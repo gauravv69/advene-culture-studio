@@ -54,21 +54,43 @@ export default function Corridor(props: Props) {
 
     const manager = new THREE.LoadingManager(() => latest.current.onLoaded())
     const loader = new THREE.TextureLoader(manager)
-    // [x, y, rotX, rotY, width, height] : right, left, floor, ceiling
+    // [x, y, rotX, rotY, width, height] : right, left, floor, ceiling (4:5 ratio)
     const spots = [
-      [W - .02, 0, 0, -Math.PI / 2, 3.6, 3.8], [-W + .02, 0, 0, Math.PI / 2, 3.6, 3.8],
-      [0, -H + .02, -Math.PI / 2, 0, 4.2, 3.4], [0, H - .02, Math.PI / 2, 0, 4.2, 3.4],
+      [W - .02, 0, 0, -Math.PI / 2, 3.2, 4.0], [-W + .02, 0, 0, Math.PI / 2, 3.2, 4.0],
+      [0, -H + .02, -Math.PI / 2, 0, 3.6, 4.5], [0, H - .02, Math.PI / 2, 0, 3.6, 4.5],
     ]
+    const allTextures: THREE.Texture[] = []
+    const applyCover = (t: THREE.Texture, w: number, h: number) => {
+      t.colorSpace = THREE.SRGBColorSpace
+      const ratio = (t.image.width / t.image.height) / (w / h) // cover crop
+      t.repeat.set(Math.min(1, 1 / ratio), Math.min(1, ratio))
+      t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2)
+      return t
+    }
+    const timers: number[] = []
     const plates = works.map((work, i) => {
       const [x, y, rx, ry, w, h] = spots[[0, 1, 2, 0, 1, 3][i % 6]]
       const mat = new THREE.MeshBasicMaterial({ color: 0x8a5cf6 })
-      loader.load(work.image, (t) => {
-        t.colorSpace = THREE.SRGBColorSpace
-        const ratio = (t.image.width / t.image.height) / (w / h) // cover crop
-        t.repeat.set(Math.min(1, 1 / ratio), Math.min(1, ratio))
-        t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2)
-        mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true
-      })
+      const cache = new Map<string, THREE.Texture>()
+      const show = (url: string) => {
+        const hitTex = cache.get(url)
+        if (hitTex) { mat.map = hitTex; mat.color.set(0xffffff); mat.needsUpdate = true; return }
+        loader.load(url, (t) => {
+          applyCover(t, w, h)
+          cache.set(url, t)
+          allTextures.push(t)
+          mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true
+        })
+      }
+      const list = work.gallery?.length ? work.gallery : [work.image]
+      let idx = 0
+      show(list[0])
+      if (list.length > 1) {
+        timers.push(window.setInterval(() => {
+          idx = (idx + 1) % list.length
+          show(list[idx])
+        }, 2500))
+      }
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat)
       mesh.position.set(x, y, -(8 + i * GAP))
       mesh.rotation.set(rx, ry, 0)
@@ -124,8 +146,10 @@ export default function Corridor(props: Props) {
     gsap.ticker.add(tick)
 
     return () => {
+      timers.forEach((id) => clearInterval(id))
       gsap.ticker.remove(tick); removeEventListener('pointermove', point); removeEventListener('resize', resize)
-      plates.forEach((p) => { p.material.map?.dispose(); p.material.dispose(); p.geometry.dispose() })
+      allTextures.forEach((t) => t.dispose())
+      plates.forEach((p) => { p.material.dispose(); p.geometry.dispose() })
       grid.dispose(); lineMat.dispose(); renderer.dispose(); renderer.domElement.remove()
     }
   }, [])

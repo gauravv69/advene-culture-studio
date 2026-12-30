@@ -1,4 +1,4 @@
-import { FormEvent, ReactNode, useEffect, useRef } from 'react'
+import { FormEvent, ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import gsap from 'gsap'
 import { X } from 'lucide-react'
@@ -33,12 +33,23 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 export function Work() {
   const { id } = useParams()
   const i = works.findIndex((w) => w.id === id)
-  if (i < 0) return <NotFound />
-  const w = works[i], next = works[(i + 1) % works.length]
+  const w = i >= 0 ? works[i] : null
+  const [active, setActive] = useState(0)
+
+  useEffect(() => { setActive(0) }, [id])
+  useEffect(() => {
+    if (!w?.gallery || w.gallery.length <= 1) return
+    const t = setInterval(() => setActive((v) => (v + 1) % w.gallery!.length), 2500)
+    return () => clearInterval(t)
+  }, [w])
+
+  if (!w) return <NotFound />
+  const next = works[(i + 1) % works.length]
+  const current = w.gallery?.length ? w.gallery[active % w.gallery.length] : w.image
   return (
     <Panel key={w.id} title={w.title}>
       <div className="split">
-        <img className="fly" src={w.image} alt={`${w.title}, ${w.category.toLowerCase()} photography`} />
+        <img className="fly work-hero-img" src={current} alt={`${w.title}, ${w.category.toLowerCase()} photography`} />
         <div className="rise">
           <h1>{w.title}</h1>
           <p>{w.text}</p>
@@ -47,6 +58,15 @@ export function Work() {
           <Link className="next" to={`/work/${next.id}`}>Next piece: {next.title}</Link>
         </div>
       </div>
+      {w.gallery && w.gallery.length > 0 && (
+        <div className="work-gallery">
+          {w.gallery.map((src, idx) => (
+            <button key={src} type="button" className={idx === active ? 'active' : ''} onClick={() => setActive(idx)} aria-label={`View ${w.title} ${idx + 1}`}>
+              <img src={src} alt={`${w.title} ${idx + 1}`} loading="lazy" decoding="async" />
+            </button>
+          ))}
+        </div>
+      )}
     </Panel>
   )
 }

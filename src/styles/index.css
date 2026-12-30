@@ -1515,3 +1515,41 @@ legend {
     .cm-track { animation: none; }
     .cm-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding: 0 20px; }
 }
+
+/* Work detail hero 4:5 image & gallery grid */
+.work-hero-img {
+    width: 100%;
+    max-width: 480px;
+    height: auto !important;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 14px;
+    justify-self: center;
+}
+.work-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 48px;
+}
+.work-gallery button {
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color .2s ease, transform .2s ease;
+}
+.work-gallery button.active {
+    border-color: #8a5cf6;
+}
+.work-gallery button:hover {
+    transform: translateY(-2px);
+}
+.work-gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+    display: block;
+}
