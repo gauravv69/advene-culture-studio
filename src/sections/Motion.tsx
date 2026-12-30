@@ -46,7 +46,7 @@ export function Motion() {
         <h2 className="motion-word">motion</h2>
         {shown.map((a) => /\.(mp4|webm)$/i.test(a.src)
           ? <video key={a.src} className="motion-card" src={a.src} autoPlay loop muted playsInline preload="metadata" aria-label={a.title} />
-          : <img loading="lazy" decoding="async" key={a.src} className="motion-card" src={a.src} alt={a.title} />
+          : <img decoding="async" fetchPriority="low" key={a.src} className="motion-card" src={a.src} alt={a.title} />
         )}
       </div>
     </section>

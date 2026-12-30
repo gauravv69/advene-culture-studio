@@ -1428,6 +1428,12 @@ legend {
 .motion-card {
     object-fit: contain !important;
     background: color-mix(in srgb, var(--fg) 5%, var(--bg));
+    will-change: transform;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+.motion-word {
+    will-change: transform, opacity;
 }
 
 /* Clients infinite horizontal marquee */
