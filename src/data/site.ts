@@ -2,7 +2,7 @@ export const brand = {
   name: 'Advene Culture',
   tagline: 'Your story, strategically told.',
   intro: 'We offer creative services that elevate brands and leave a lasting impression by building everything, from branding to visuals, with purpose and passion.',
-  about: 'Advene Culture is a youthful and bold media agency focused on social media management and PR solutions. We help local brands turn their stories into standout digital moments with strategy, creativity and vibe.',
+  about: 'Advene Culture is an independent creative and strategic agency shaping brands through branding, media, PR and digital innovation. From social media and public relations to website development and digital experiences, we turn ideas into impactful brand identities through strategy and creativity. Your story, strategically told.',
   founder: 'Founded by Adwaita Patil, a media strategist with a love for storytelling and digital culture.',
   instagram: 'https://www.instagram.com/adveneculture',
   whatsapp: 'https://wa.me/919923200206', // +91 assumed
