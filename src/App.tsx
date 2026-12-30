@@ -8,7 +8,7 @@ import { Motion } from './sections/Motion'
 import { Clients } from './sections/Clients'
 import { Footer } from './components/Footer'
 import { HERO, scroller, useSmoothScroll } from './lib/scroll'
-import { brand, flyers, works } from './data/site'
+import { brand, resultsReviews, works } from './data/site'
 
 // three.js, ogl and the inner pages are separate downloads, fetched only when needed
 const Corridor = lazy(() => import('./components/Corridor'))
@@ -77,7 +77,7 @@ export default function App() {
         <Team dark={dark} />
         <Motion />
         <Near height={`${works.length * 100}vh`}><Corridor dark={dark} paused={!home} onOpen={(id) => go(`/work/${id}`)} onLoaded={() => {}} /></Near>
-        <Near height={`${100 + (flyers.length || works.length) * 40}vh`}><Flyers /></Near>
+        <Near height={`${100 + resultsReviews.length * 40}vh`}><Flyers /></Near>
         <Clients dark={dark} />
         <Footer />
       </main>

@@ -17,14 +17,31 @@ export const flyers: { src: string; title: string }[] = [
   { src: '/flyers/saffron_sunscreen.png', title: 'Saffron Sunscreen' },
 ]
 
-// Replace with real clients, then set sampleClients to false. Images can live in public/clients.
-export const sampleClients = true
-export const clients = [
-  { name: 'Client name 01', work: 'Reels', detail: 'Which reels you shot and edited for this client.', image: '/img/Food02.webp' },
-  { name: 'Client name 02', work: 'Flyers', detail: 'Which flyers or campaigns you designed.', image: '/img/Dr04.webp' },
-  { name: 'Client name 03', work: 'Designs', detail: 'Branding, product visuals or other design work.', image: '/img/Pro01.webp' },
-  { name: 'Client name 04', work: 'Website development', detail: 'The website you built and what it does.', image: '/img/Ven01.webp' },
+export const resultsReviews: { src: string; title: string }[] = [
+  { src: '/Results & Reviews/page-01.png', title: 'Result 01' },
+  { src: '/Results & Reviews/page-02.png', title: 'Result 02' },
+  { src: '/Results & Reviews/page-03.png', title: 'Result 03' },
+  { src: '/Results & Reviews/page-04.png', title: 'Result 04' },
+  { src: '/Results & Reviews/page-05.png', title: 'Result 05' },
+  { src: '/Results & Reviews/page-06.png', title: 'Result 06' },
+  { src: '/Results & Reviews/page-07.png', title: 'Result 07' },
+  { src: '/Results & Reviews/page-08.png', title: 'Result 08' },
+  { src: '/Results & Reviews/page-09.png', title: 'Result 09' },
+  { src: '/Results & Reviews/page-10.png', title: 'Result 10' },
 ]
+
+// Replace with real clients, then set sampleClients to false. Images can live in public/clients.
+export const sampleClients = false
+export const clients = Array.from({ length: 19 }, (_, idx) => {
+  const n = idx + 1
+  const both = n === 4 || n === 16
+  return {
+    name: `Client ${String(n).padStart(2, '0')}`,
+    work: both ? 'Website & Social Media' : 'Social Media Management',
+    detail: both ? 'Website development and social media management.' : 'Social media management.',
+    image: `/Clients/${n}.png`,
+  }
+})
 export const services = [
   ['Website development', 'Responsive, modern, high-performing websites that represent your brand and give users a seamless experience.'],
   ['Social media management', 'Growing your presence on Instagram and Facebook, from content planning to posting and engagement.'],
