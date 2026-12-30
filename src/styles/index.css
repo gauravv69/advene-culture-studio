@@ -1446,22 +1446,24 @@ legend {
 .cm-viewport {
     position: relative;
     width: 100%;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    cursor: grab;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.cm-viewport::-webkit-scrollbar {
+    display: none;
+}
+.cm-viewport.dragging {
+    cursor: grabbing;
+    user-select: none;
 }
 .cm-track {
     display: flex;
     gap: 20px;
     width: max-content;
-    animation: cm-scroll 65s linear infinite;
-}
-.cm-viewport:hover .cm-track {
-    animation-play-state: paused;
-}
-@keyframes cm-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(calc(-50% - 10px)); }
 }
 .cm-card {
     flex: none;
