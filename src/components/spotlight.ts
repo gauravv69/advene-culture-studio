@@ -42,8 +42,9 @@ export function spotlight(canvas: HTMLCanvasElement) {
   const [res, lamp, time, ang, on] = ['res', 'lamp', 'time', 'ang', 'on'].map(u)
   return {
     resize() {
-      // smoke is soft, so a lower resolution looks the same and runs much faster
-      canvas.width = Math.round(innerWidth * 0.65); canvas.height = Math.round(innerHeight * 0.65)
+      // smoke is soft, so a lower resolution looks the same and runs much faster (especially on mobile)
+      const scale = innerWidth < 700 ? 0.4 : 0.65
+      canvas.width = Math.round(innerWidth * scale); canvas.height = Math.round(innerHeight * scale)
       gl.viewport(0, 0, canvas.width, canvas.height)
     },
     draw(t: number, x: number, y: number, angle: number, level: number) {

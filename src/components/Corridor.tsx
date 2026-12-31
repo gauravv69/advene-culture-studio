@@ -31,7 +31,7 @@ export default function Corridor(props: Props) {
     let renderer: THREE.WebGLRenderer
     try { renderer = new THREE.WebGLRenderer({ antialias: true }) }
     catch { el.textContent = '3D is unavailable here. Use Work to see the portfolio.'; latest.current.onLoaded(); return }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25))
+    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1 : 1.25))
     el.appendChild(renderer.domElement)
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 80)

@@ -8,7 +8,7 @@ import Lamp from './Lamp'
 gsap.registerPlugin(ScrollTrigger)
 
 // the letter "a" (or the nearest first vowel) across writing systems
-const LETTERS = 'a A α а अ অ ਅ અ ଅ அ అ ಅ അ අ ا א あ ア 아 啊 อ ອ အ အ ა Ա ա አ Ꭰ ᐊ'.split(' ')
+const LETTERS = 'a A α а अ অ ਅ અ ଅ அ అ ಅ അ ا א あ ア 아 啊 อ ອ အ ა Ա ա አ ᐊ'.split(' ')
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null)
@@ -42,7 +42,7 @@ export default function Hero() {
     const tick = (time: number) => {
       const shown = el.style.visibility !== 'hidden'
       document.documentElement.classList.toggle('on-hero', scrollY < innerHeight * HERO * 0.7)
-      if (!shown || still || time - last < 1 / 30) return
+      if (!shown || still || time - last < (innerWidth < 700 ? 1 / 20 : 1 / 30)) return
       last = time
       draw()
     }
