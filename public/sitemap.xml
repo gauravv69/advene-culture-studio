@@ -1,12 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://adveneculture.vercel.app/</loc></url>
-<url><loc>https://adveneculture.vercel.app/index</loc></url>
-<url><loc>https://adveneculture.vercel.app/about</loc></url>
-<url><loc>https://adveneculture.vercel.app/contact</loc></url>
-<url><loc>https://adveneculture.vercel.app/work/hospitality</loc></url>
-<url><loc>https://adveneculture.vercel.app/work/drink</loc></url>
-<url><loc>https://adveneculture.vercel.app/work/food</loc></url>
-<url><loc>https://adveneculture.vercel.app/work/product</loc></url>
-<url><loc>https://adveneculture.vercel.app/work/people</loc></url>
-<url><loc>https://adveneculture.vercel.app/work/venue</loc></url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.adveneculture.xyz/</loc></url>
+  <url><loc>https://www.adveneculture.xyz/index</loc></url>
+  <url><loc>https://www.adveneculture.xyz/about</loc></url>
+  <url><loc>https://www.adveneculture.xyz/contact</loc></url>
+  <url><loc>https://www.adveneculture.xyz/work/hospitality</loc></url>
+  <url><loc>https://www.adveneculture.xyz/work/product-shoot</loc></url>
+  <url><loc>https://www.adveneculture.xyz/work/client-collage</loc></url>
+  <url><loc>https://www.adveneculture.xyz/work/engagement-driven</loc></url>
+  <url><loc>https://www.adveneculture.xyz/work/lifestyle</loc></url>
+  <url><loc>https://www.adveneculture.xyz/work/mock-ups</loc></url>
 </urlset>
